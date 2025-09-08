@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Minimal Calculator</title>
+  <style>
+    body{
+      background-color: aqua;
+    }
+.main{
+  height: 400px;
+  width: 400px;
+  background-color: grey;
+  border: 5px solid black;
+  border-radius: 10px;
+  position: relative;
+  left: 37%;
+  top: 250px;
+}
+#display{
+height: 50px;
+width: 391px;
+border-radius:5px 5px 0px 0px;
+border: 2px solid black;
+font-size:40px;
+}
+button{
+  height: 68px;
+  width: 94px;
+  border: 2px solid black;
+  border-radius: 5px;
+margin-left: 2px;
+font-size: 30px;
+}
+  </style>
+</head>
+<body>
+  <div class="main">
+    <input id="display">
+    <div>
+      <button onclick="append('7')">7</button>
+      <button onclick="append('8')">8</button>
+      <button onclick="append('9')">9</button>
+      <button onclick="append('/')">/</button><br>
+      <button onclick="append('4')">4</button>
+      <button onclick="append('5')">5</button>
+      <button onclick="append('6')">6</button>
+      <button onclick="append('*')">*</button><br>
+      <button onclick="append('1')">1</button>
+      <button onclick="append('2')">2</button>
+      <button onclick="append('3')">3</button>
+      <button onclick="append('-')">-</button><br>
+      <button onclick="append('0')">0</button>
+      <button onclick="append('.')">.</button>
+      <button onclick="calculate()">=</button>
+      <button onclick="append('+')">+</button><br>
+      <button onclick="clearDisplay()" style="width: 180px;">C</button>
+    </div>
+  </div>
+
+  <script>
+    function append(val) {
+      document.getElementById('display').value += val;
+    }
+    function calculate() {
+      try {
+        document.getElementById('display').value = eval(document.getElementById('display').value);
+      } catch {
+        document.getElementById('display').value = 'Error';
+      }
+    }
+    function clearDisplay() {
+      document.getElementById('display').value = '';
+    }
+  </script>
+</body>
+</html>
